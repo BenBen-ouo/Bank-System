@@ -5,7 +5,7 @@
 using namespace std;
 
 class Account{
-	int id;	// ÅÜ¼Æªì©l¤Æ¤£­n¼g¦b³o¸Ì 
+	int id;	// è®Šæ•¸åˆå§‹åŒ–ä¸è¦å¯«åœ¨é€™è£¡ 
 	string name;
 	
 public:
@@ -22,7 +22,7 @@ class TW_Account: public Account{
 	TW_Account *ptr;
 	
 public:
-	TW_Account(){	// ¦b³o¸Ì«Øºc¤lªì©l¤Æ «Ü­«­n 
+	TW_Account(){	// åœ¨é€™è£¡å»ºæ§‹å­åˆå§‹åŒ– å¾ˆé‡è¦ 
 		ptr=NULL;
 		saveBalance=0;
 		borrowBalance=0;
@@ -49,7 +49,7 @@ class JP_Account: public Account{
 	
 public:
 	
-	JP_Account(){	// ¦b³o¸Ì«Øºc¤lªì©l¤Æ «Ü­«­n 
+	JP_Account(){	// åœ¨é€™è£¡å»ºæ§‹å­åˆå§‹åŒ– å¾ˆé‡è¦ 
 		ptr=NULL;
 		saveBalance=0;
 		borrowBalance=0;
@@ -71,13 +71,13 @@ public:
 
 
 class Bank{
-	TW_Account *head_tw;	// ÅÜ¼Æªì©l¤Æ¤£­n¼g¦b³o¸Ì 
+	TW_Account *head_tw;	// è®Šæ•¸åˆå§‹åŒ–ä¸è¦å¯«åœ¨é€™è£¡ 
 	JP_Account *head_jp;
 	double bankBalance;
 	
 public:
 
-	Bank(){	// ¦b³o¸Ì«Øºc¤lªì©l¤Æ «Ü­«­n 
+	Bank(){	// åœ¨é€™è£¡å»ºæ§‹å­åˆå§‹åŒ– å¾ˆé‡è¦ 
 		head_tw=NULL;
 		head_jp=NULL;
 		bankBalance=0;
@@ -93,16 +93,16 @@ public:
     JP_Account *readhead_jp(){return head_jp;}
     
     void menu(){
-		cout<<endl<<"=== ¿ï³æ ========"<<endl;
-	    cout<<"(1).·s¼W±b¤á¸ê®Æ"<<endl;
-	    cout<<"(2).¬d¸ß±b¤á¸ê®Æ"<<endl;
-	    cout<<"(3).¥Î¤á¦s¡B¨ú¿ú"<<endl;
-	    cout<<"(4).¥Î¤á­É¡BÁÙ¿ú"<<endl;
-	    cout<<"(5).Åã¥Ü»È¦æ¾lÃB"<<endl;
-	    cout<<"(6).Åã¥Ü©Ò¦³¸ê®Æ"<<endl;
-	    cout<<"(7).¦C¦L©Ò¦³¸ê®Æ"<<endl;
-	    cout<<"(0). Â÷¶} Exit"<<endl;
-	    cout<<"½Ğ¿é¤J¿ï¾Ü¶µ¥Ø¡H";
+		cout<<endl<<"=== é¸å–® ========"<<endl;
+	    cout<<"(1).æ–°å¢å¸³æˆ¶è³‡æ–™"<<endl;
+	    cout<<"(2).æŸ¥è©¢å¸³æˆ¶è³‡æ–™"<<endl;
+	    cout<<"(3).ç”¨æˆ¶å­˜ã€å–éŒ¢"<<endl;
+	    cout<<"(4).ç”¨æˆ¶å€Ÿã€é‚„éŒ¢"<<endl;
+	    cout<<"(5).é¡¯ç¤ºéŠ€è¡Œé¤˜é¡"<<endl;
+	    cout<<"(6).é¡¯ç¤ºæ‰€æœ‰è³‡æ–™"<<endl;
+	    cout<<"(7).åˆ—å°æ‰€æœ‰è³‡æ–™"<<endl;
+	    cout<<"(0). é›¢é–‹ Exit"<<endl;
+	    cout<<"è«‹è¼¸å…¥é¸æ“‡é …ç›®ï¼Ÿ";
 	}
 	
 	void Insertion_tw(int &total){
@@ -115,14 +115,14 @@ public:
 			head_tw=new TW_Account;
 			head_tw->w_ptr(NULL);
 			
-		    cout<<"½Ğ¿é¤J©m¦W: ";
+		    cout<<"è«‹è¼¸å…¥å§“å: ";
 		    cin.get();
 			getline(cin,s);
 			head_tw->w_name(s);
 			do{
-				cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+				cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 				cin>>x;
-				if(x<0) cout<<"¤£¥i¿é¤J­t¼Æ¡I¡I"<<endl;
+				if(x<0) cout<<"ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼"<<endl;
 			}while(x<0);
 			head_tw->w_saveBalance(x);
 			total++;
@@ -132,14 +132,14 @@ public:
 			p=new TW_Account;
 			p->w_ptr(NULL);
 			
-	        cout<<"½Ğ¿é¤J©m¦W: ";
+	        cout<<"è«‹è¼¸å…¥å§“å: ";
 	        cin.get();
 			getline(cin,s);
 			p->w_name(s);
 			do{
-				cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+				cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 				cin>>x;
-				if(x<0) cout<<"¤£¥i¿é¤J­t¼Æ¡I¡I"<<endl;
+				if(x<0) cout<<"ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼"<<endl;
 			}while(x<0);
 			p->w_saveBalance(x);
 			total++;
@@ -163,14 +163,14 @@ public:
 			head_jp=new JP_Account;
 			head_jp->w_ptr(NULL);
 			
-		    cout<<"½Ğ¿é¤J©m¦W: ";
+		    cout<<"è«‹è¼¸å…¥å§“å: ";
 		    cin.get();
 			getline(cin,s);
 			head_jp->w_name(s);
 			do{
-				cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+				cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 				cin>>x;
-				if(x<0) cout<<"¤£¥i¿é¤J­t¼Æ¡I¡I"<<endl;
+				if(x<0) cout<<"ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼"<<endl;
 			}while(x<0);
 			head_jp->w_saveBalance(x);
 			total++;
@@ -180,14 +180,14 @@ public:
 			p=new JP_Account;
 			p->w_ptr(NULL);
 			
-	        cout<<"½Ğ¿é¤J©m¦W: ";
+	        cout<<"è«‹è¼¸å…¥å§“å: ";
 	        cin.get();
 			getline(cin,s);
 			p->w_name(s);
 			do{
-				cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+				cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 				cin>>x;
-				if(x<0) cout<<"¤£¥i¿é¤J­t¼Æ¡I¡I"<<endl;
+				if(x<0) cout<<"ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼"<<endl;
 			}while(x<0);
 			p->w_saveBalance(x);
 			total++;
@@ -205,13 +205,13 @@ public:
 		bool yesno=0;
 		TW_Account *middle;
 		
-		if(total<=0) cout<<endl<<"[TW Account¤ºµL²Å¦X¸ê®Æ¡I¡I]"<<endl;
+		if(total<=0) cout<<endl<<"[TW Accountå…§ç„¡ç¬¦åˆè³‡æ–™ï¼ï¼]"<<endl;
 		else {
 			middle=head_tw;
 			while(middle!=NULL){
 				if(s==middle->r_name()){
 					cout<<endl<<"[TW Account]"<<endl;
-					cout<<"      ID            ©m¦W      ¦s´Ú(¥x¹ô)      ­É´Ú(¥x¹ô)"<<endl;
+					cout<<"      ID            å§“å      å­˜æ¬¾(å°å¹£)      å€Ÿæ¬¾(å°å¹£)"<<endl;
 					break;
 				} 
 				else middle=middle->r_ptr();
@@ -229,7 +229,7 @@ public:
 				}
 				else middle=middle->r_ptr();
 			}
-			if(yesno==0) cout<<endl<<"[TW Account¤ºµL²Å¦X¸ê®Æ¡I¡I]"<<endl;
+			if(yesno==0) cout<<endl<<"[TW Accountå…§ç„¡ç¬¦åˆè³‡æ–™ï¼ï¼]"<<endl;
 		}
 	}
 	
@@ -237,13 +237,13 @@ public:
 		bool yesno=0;
 		JP_Account *middle;
 		
-		if(total<=0) cout<<endl<<"[JP Account¤ºµL²Å¦X¸ê®Æ¡I¡I]"<<endl;
+		if(total<=0) cout<<endl<<"[JP Accountå…§ç„¡ç¬¦åˆè³‡æ–™ï¼ï¼]"<<endl;
 		else {
 			middle=head_jp;
 			while(middle!=NULL){
 				if(s==middle->r_name()){
 					cout<<endl<<"[JP Account]"<<endl;
-					cout<<"      ID            ©m¦W      ¦s´Ú(¤é¹ô)      ­É´Ú(¤é¹ô)"<<endl;
+					cout<<"      ID            å§“å      å­˜æ¬¾(æ—¥å¹£)      å€Ÿæ¬¾(æ—¥å¹£)"<<endl;
 					break;
 				} 
 				else middle=middle->r_ptr();
@@ -261,7 +261,7 @@ public:
 				}
 				else middle=middle->r_ptr();
 			}
-			if(yesno==0) cout<<endl<<"[JP Account¤ºµL²Å¦X¸ê®Æ¡I¡I]"<<endl;
+			if(yesno==0) cout<<endl<<"[JP Accountå…§ç„¡ç¬¦åˆè³‡æ–™ï¼ï¼]"<<endl;
 		}
 	}
 	
@@ -296,31 +296,31 @@ public:
 			if(x==middle_tw->r_id()){
 				yesno++;
 				do{
-					cout<<"½Ğ¿ï¾Ü¾Ş§@"<<endl<<"(1).¦s¿ú (2).¨ú¿ú: ";
+					cout<<"è«‹é¸æ“‡æ“ä½œ"<<endl<<"(1).å­˜éŒ¢ (2).å–éŒ¢: ";
 					cin>>action;
-					if(action<1 || action>2) cout<<"[½Ğ¿ï¾Ü1©Î2¡I¡I]"<<endl;
+					if(action<1 || action>2) cout<<"[è«‹é¸æ“‡1æˆ–2ï¼ï¼]"<<endl;
 				}while(action<1 || action>2);
 				
 				if(action==1){
-					cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 					cin>>amount;
 					if(amount>=0) middle_tw->w_saveBalance(amount);
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				if(action==2){
-					cout<<"·í«e»È¦æ³Ñ¾lª÷¿ú¬°: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
-					cout<<"·í«e¾lÃB¬°: "<<middle_tw->r_saveBalance()<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+					cout<<"ç•¶å‰éŠ€è¡Œå‰©é¤˜é‡‘éŒ¢ç‚º: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
+					cout<<"ç•¶å‰é¤˜é¡ç‚º: "<<middle_tw->r_saveBalance()<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount <= bankBalance){
 							if(amount <= middle_tw->r_saveBalance())
 								middle_tw->w_saveBalance(-amount);
-							else cout<<endl<<"[±zªº¾lÃB¤£¨¬¡I¡I]"<<endl;
+							else cout<<endl<<"[æ‚¨çš„é¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 						}
-						else cout<<endl<<"[»È¦æ¾lÃB¤£¨¬¡I¡I]"<<endl;
+						else cout<<endl<<"[éŠ€è¡Œé¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				break;
 			} 
@@ -332,38 +332,38 @@ public:
 			if(x==middle_jp->r_id()){
 				yesno++;
 				do{
-					cout<<"½Ğ¿ï¾Ü¾Ş§@"<<endl<<"(1).¦s¿ú (2).¨ú¿ú: ";
+					cout<<"è«‹é¸æ“‡æ“ä½œ"<<endl<<"(1).å­˜éŒ¢ (2).å–éŒ¢: ";
 					cin>>action;
-					if(action<1 || action>2) cout<<"[½Ğ¿ï¾Ü1©Î2¡I¡I]"<<endl;
+					if(action<1 || action>2) cout<<"[è«‹é¸æ“‡1æˆ–2ï¼ï¼]"<<endl;
 				}while(action<1 || action>2);
 				
 				if(action==1){
-					cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 					cin>>amount;
 					if(amount>=0) middle_jp->w_saveBalance(amount);
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				if(action==2){
-					cout<<"·í«e»È¦æ³Ñ¾lª÷¿ú¬°: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
-					cout<<"·í«e¾lÃB¬°: "<<middle_jp->r_saveBalance()<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+					cout<<"ç•¶å‰éŠ€è¡Œå‰©é¤˜é‡‘éŒ¢ç‚º: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
+					cout<<"ç•¶å‰é¤˜é¡ç‚º: "<<middle_jp->r_saveBalance()<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount*0.2 <= bankBalance){
 							if(amount <= middle_jp->r_saveBalance())
 								middle_jp->w_saveBalance(-amount);
-							else cout<<endl<<"[±zªº¾lÃB¤£¨¬¡I¡I]"<<endl;
+							else cout<<endl<<"[æ‚¨çš„é¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 						} 
-						else cout<<endl<<"[»È¦æ¾lÃB¤£¨¬¡I¡I]"<<endl;
+						else cout<<endl<<"[éŠ€è¡Œé¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				break;
 			} 
 			else middle_jp=middle_jp->r_ptr();
 		}
 		
-		if(yesno==0) cout<<endl<<"[¥¼·j´M¨ì²Å¦XID¡I¡I]"<<endl;
+		if(yesno==0) cout<<endl<<"[æœªæœå°‹åˆ°ç¬¦åˆIDï¼ï¼]"<<endl;
 	}
 	
 	void BorrowAndRepay(int &total_tw, int &total_jp, int &x){
@@ -379,34 +379,34 @@ public:
 			if(x==middle_tw->r_id()){
 				yesno++;
 				do{
-					cout<<"½Ğ¿ï¾Ü¾Ş§@"<<endl<<"(1).­É¿ú (2).ÁÙ¿ú: ";
+					cout<<"è«‹é¸æ“‡æ“ä½œ"<<endl<<"(1).å€ŸéŒ¢ (2).é‚„éŒ¢: ";
 					cin>>action;
-					if(action<1 || action>2) cout<<"[½Ğ¿ï¾Ü1©Î2¡I¡I]"<<endl;
+					if(action<1 || action>2) cout<<"[è«‹é¸æ“‡1æˆ–2ï¼ï¼]"<<endl;
 				}while(action<1 || action>2);
 				
 				if(action==1){
-					cout<<"·í«e»È¦æ³Ñ¾lª÷¿ú¬°: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+					cout<<"ç•¶å‰éŠ€è¡Œå‰©é¤˜é‡‘éŒ¢ç‚º: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount <= bankBalance)
 							middle_tw->w_borrowBalance(amount);
-						else cout<<endl<<"[»È¦æ¾lÃB¤£¨¬¡I¡I]"<<endl;
+						else cout<<endl<<"[éŠ€è¡Œé¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				if(action==2){
-					cout<<"·í«e­Éª÷¬°: "<<middle_tw->r_borrowBalance()<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(TWD): ";
+					cout<<"ç•¶å‰å€Ÿé‡‘ç‚º: "<<middle_tw->r_borrowBalance()<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(TWD): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount <= middle_tw->r_borrowBalance()){
 							middle_tw->w_borrowBalance(-amount);
-							cout<<endl<<"[ÁÙ¿ú§¹¦¨¡I¡I]"<<endl;
+							cout<<endl<<"[é‚„éŒ¢å®Œæˆï¼ï¼]"<<endl;
 						}
-						else cout<<endl<<"[§A¨S­É³o»ò¦h¿ú¡I¡I]"<<endl;
+						else cout<<endl<<"[ä½ æ²’å€Ÿé€™éº¼å¤šéŒ¢ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				break;
 			} 
@@ -418,48 +418,48 @@ public:
 			if(x==middle_jp->r_id()){
 				yesno++;
 				do{
-					cout<<"½Ğ¿ï¾Ü¾Ş§@"<<endl<<"(1).­É¿ú (2).ÁÙ¿ú: ";
+					cout<<"è«‹é¸æ“‡æ“ä½œ"<<endl<<"(1).å€ŸéŒ¢ (2).é‚„éŒ¢: ";
 					cin>>action;
-					if(action<1 || action>2) cout<<"[½Ğ¿ï¾Ü1©Î2¡I¡I]"<<endl;
+					if(action<1 || action>2) cout<<"[è«‹é¸æ“‡1æˆ–2ï¼ï¼]"<<endl;
 				}while(action<1 || action>2);
 				
 				if(action==1){
-					cout<<"·í«e»È¦æ³Ñ¾lª÷¿ú¬°: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+					cout<<"ç•¶å‰éŠ€è¡Œå‰©é¤˜é‡‘éŒ¢ç‚º: "<<fixed<<setprecision(2)<<bankBalance<<"(TWD)"<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount*0.2 <= bankBalance)
 							middle_jp->w_borrowBalance(amount);
-						else cout<<endl<<"[»È¦æ¾lÃB¤£¨¬¡I¡I]"<<endl;
+						else cout<<endl<<"[éŠ€è¡Œé¤˜é¡ä¸è¶³ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				if(action==2){
-					cout<<"·í«e­Éª÷¬°: "<<middle_jp->r_borrowBalance()<<endl;
-					cout<<"½Ğ¿é¤Jª÷¿ú(JPY): ";
+					cout<<"ç•¶å‰å€Ÿé‡‘ç‚º: "<<middle_jp->r_borrowBalance()<<endl;
+					cout<<"è«‹è¼¸å…¥é‡‘éŒ¢(JPY): ";
 					cin>>amount;
 					if(amount>=0){
 						if(amount <= middle_jp->r_borrowBalance()){
 							middle_jp->w_borrowBalance(-amount);
-							cout<<endl<<"[ÁÙ¿ú§¹¦¨¡I¡I]"<<endl;
+							cout<<endl<<"[é‚„éŒ¢å®Œæˆï¼ï¼]"<<endl;
 						}
-						else cout<<endl<<"[§A¨S­É³o»ò¦h¿ú¡I¡I]"<<endl;
+						else cout<<endl<<"[ä½ æ²’å€Ÿé€™éº¼å¤šéŒ¢ï¼ï¼]"<<endl;
 					}
-					else cout<<endl<<"[¤£¥i¿é¤J­t¼Æ¡I¡I]"<<endl;
+					else cout<<endl<<"[ä¸å¯è¼¸å…¥è² æ•¸ï¼ï¼]"<<endl;
 				}
 				break;
 			} 
 			else middle_jp=middle_jp->r_ptr();
 		}
 		
-		if(yesno==0) cout<<endl<<"[¥¼·j´M¨ì²Å¦XID¡I¡I]"<<endl;
+		if(yesno==0) cout<<endl<<"[æœªæœå°‹åˆ°ç¬¦åˆIDï¼ï¼]"<<endl;
 	}
 
 	void PrintScreen_tw(int &total){
 		TW_Account *middle=head_tw;
 		
 		cout<<endl<<"[TW Account]"<<endl;
-		cout<<"      ID            ©m¦W      ¦s´Ú(¥x¹ô)      ­É´Ú(¥x¹ô)"<<endl;
+		cout<<"      ID            å§“å      å­˜æ¬¾(å°å¹£)      å€Ÿæ¬¾(å°å¹£)"<<endl;
 	
 		if(total<=0) return;
 		
@@ -476,7 +476,7 @@ public:
 		JP_Account *middle=head_jp;
 		
 		cout<<endl<<"[JP Account]"<<endl;
-		cout<<"      ID            ©m¦W      ¦s´Ú(¤é¹ô)      ­É´Ú(¤é¹ô)"<<endl;
+		cout<<"      ID            å§“å      å­˜æ¬¾(æ—¥å¹£)      å€Ÿæ¬¾(æ—¥å¹£)"<<endl;
 	
 		if(total<=0) return;
 		
@@ -492,10 +492,10 @@ public:
 	void PrintText(){
 		TW_Account *middle_tw;
 		JP_Account *middle_jp;
-		ofstream output("output.txt");	// ©w¸q¦WºÙ¸òÀÉ®× 
+		ofstream output("output.txt");	// å®šç¾©åç¨±è·Ÿæª”æ¡ˆ 
 		
 		output<<"[TW Account]"<<endl;
-		output<<"      ID            ©m¦W      ¦s´Ú(¥x¹ô)      ­É´Ú(¥x¹ô)"<<endl;
+		output<<"      ID            å§“å      å­˜æ¬¾(å°å¹£)      å€Ÿæ¬¾(å°å¹£)"<<endl;
 		middle_tw=head_tw;
 		while(middle_tw != NULL){
 			output<<setw(8)<<middle_tw->r_id();
@@ -506,7 +506,7 @@ public:
 		}
 		
 		output<<endl<<"[JP Account]"<<endl;
-		output<<"      ID            ©m¦W      ¦s´Ú(¤é¹ô)      ­É´Ú(¤é¹ô)"<<endl;
+		output<<"      ID            å§“å      å­˜æ¬¾(æ—¥å¹£)      å€Ÿæ¬¾(æ—¥å¹£)"<<endl;
 		middle_jp=head_jp;
 		while(middle_jp != NULL){
 			output<<setw(8)<<middle_jp->r_id();
@@ -524,7 +524,7 @@ public:
 		JP_Account *p_jp;
 		string s;
 		int x,id;
-		ifstream input("data.txt");	// ©w¸q¦WºÙ¸òÀÉ®× 
+		ifstream input("data.txt");	// å®šç¾©åç¨±è·Ÿæª”æ¡ˆ 
 		
 		if(getline(input,s)){
 			head_tw=new TW_Account;
@@ -590,13 +590,13 @@ public:
 			}
 			else break;
 		}
-		input.close();	// Ãö³¬ÀÉ®×
+		input.close();	// é—œé–‰æª”æ¡ˆ
 	}
 	
 	void save(){
 		TW_Account *middle_tw;
 		JP_Account *middle_jp;
-		ofstream output("data.txt");	// ©w¸q¦WºÙ¸òÀÉ®× 
+		ofstream output("data.txt");	// å®šç¾©åç¨±è·Ÿæª”æ¡ˆ 
 		
 		middle_tw=head_tw;
 		while(middle_tw != NULL){
@@ -615,7 +615,7 @@ public:
 			output<<middle_jp->r_borrowBalance();
 	    	middle_jp=middle_jp->r_ptr();
 		}
-	    output.close();	// Ãö³¬ÀÉ®×
+	    output.close();	// é—œé–‰æª”æ¡ˆ
 	}
 };
 
@@ -631,18 +631,18 @@ int main(){
 	
 	do{
 		do{
-//			cout<<total_tw<<"  "<<total_jp;	//ÀË¬d¥Î 
+//			cout<<total_tw<<"  "<<total_jp;	//æª¢æŸ¥ç”¨ 
 			bank.menu();
 			cin>>select;
-			if(select<0 || select>7) cout<<endl<<"[½Ğ¿é¤J0~7ªº¼Æ¦r¡I¡I]"<<endl;
+			if(select<0 || select>7) cout<<endl<<"[è«‹è¼¸å…¥0~7çš„æ•¸å­—ï¼ï¼]"<<endl;
 		}while(select<0 || select>7);
 		
 		if(select!=0){
 			if(select==1){
 				do{
-					cout<<"½Ğ¿ï¾Ü±b¤áÃş§O (1).TW (2).JP : ";
+					cout<<"è«‹é¸æ“‡å¸³æˆ¶é¡åˆ¥ (1).TW (2).JP : ";
 					cin>>country;
-					if(country<1 || country>2) cout<<"[½Ğ¿ï¾Ü1©Î2¡I¡I]" <<endl;
+					if(country<1 || country>2) cout<<"[è«‹é¸æ“‡1æˆ–2ï¼ï¼]" <<endl;
 				}while(country<1 || country>2);
 				
 				if(country==1) bank.Insertion_tw(total_tw);
@@ -651,25 +651,25 @@ int main(){
 			else{
 				switch(select){
 					case 2:
-						cout<<"½Ğ¿é¤J±ı¬d¸ß©m¦W: ";
+						cout<<"è«‹è¼¸å…¥æ¬²æŸ¥è©¢å§“å: ";
 						cin.get();
 						getline(cin,s);
 						bank.Search_tw(total_tw,s);
 						bank.Search_jp(total_jp,s);
 						break;
 					case 3:
-						cout<<"½Ğ¿é¤J¨Ï¥ÎªÌID: ";
+						cout<<"è«‹è¼¸å…¥ä½¿ç”¨è€…ID: ";
 						cin>>x;
 						bank.SaveAndWithdraw(total_tw,total_jp,x);
 						break;
 					case 4:
-						cout<<"½Ğ¿é¤J¨Ï¥ÎªÌID: ";
+						cout<<"è«‹è¼¸å…¥ä½¿ç”¨è€…ID: ";
 						cin>>x;
 						bank.BorrowAndRepay(total_tw,total_jp,x);
 						break;
 					case 5:
 						bank.CountBankBalance(total_tw,total_jp);
-						cout<<"¥Ø«e»È¦æ«ù¦³ª÷¿ú: "<<fixed<<setprecision(2)<<bank.readbankBalance()<<endl;
+						cout<<"ç›®å‰éŠ€è¡ŒæŒæœ‰é‡‘éŒ¢: "<<fixed<<setprecision(2)<<bank.readbankBalance()<<endl;
 						break;
 					case 6:
 						bank.PrintScreen_tw(total_tw);
@@ -677,7 +677,7 @@ int main(){
 						break;
 					case 7:
 						bank.PrintText();
-						cout<<endl<<"[ÀÉ®×¤w¿é¥X¦Üoutput.txt¡I¡I]"<<endl;
+						cout<<endl<<"[æª”æ¡ˆå·²è¼¸å‡ºè‡³output.txtï¼ï¼]"<<endl;
 						break;
 				}
 			}	
